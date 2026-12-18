@@ -4,7 +4,7 @@ The native React dashboard sends JSON chat requests through the Vite development
 
 ## Start on Windows
 
-Install the hash-locked requirements in the project's Python 3.12 virtual environment and install frontend dependencies with `npm ci` in `frontend`. Follow the root README to initialize the warehouse if needed. Configure the ignored root `.env` locally using `.env.example` as a reference. Supply a provider key privately and set `AI_ENABLED=true` only when ready to use credits. Explicit process environment settings take precedence. Leave AI disabled for ordinary analytics.
+Install the hash-locked requirements in the project's Python 3.12 virtual environment and install frontend dependencies with `npm ci` in `frontend`. Follow the [native development guide](development.md) to initialize the warehouse if needed. Configure the ignored root `.env` locally using `.env.example` as a reference. Supply a provider key privately and set `AI_ENABLED=true` only when ready to use credits. Explicit process environment settings take precedence. Leave AI disabled for ordinary analytics.
 
 Run from the repository root in two PowerShell terminals.
 
@@ -38,7 +38,7 @@ Tests use the official SDK with a mocked HTTP transport and a real local MCP sub
 
 ## Migrate the native usage ledger
 
-Use the [Docker startup instructions](../README.md#docker) to build the image. Stop native FastAPI and all Docker AI containers before migrating. Keep the source database as a backup. If the destination already has an active ledger, the copy refuses to replace it. Retain that ledger and reconcile the two histories before choosing which environment to use.
+Use the [Docker startup instructions](docker.md) to build the image. Stop native FastAPI and all Docker AI containers before migrating. Keep the source database as a backup. If the destination already has an active ledger, the copy refuses to replace it. Retain that ledger and reconcile the two histories before choosing which environment to use.
 
 Run these commands from the repository root before enabling Docker AI. If native development set a custom `AI_USAGE_PATH`, select that file instead.
 
@@ -72,7 +72,7 @@ Use one assistant runtime at a time and preserve the same ledger when changing r
 
 ## Docker runtime settings
 
-Compose forwards settings to the `app` backend service only. Start with `--env-file .env.example` for the disabled baseline, or explicitly set runtime shell values before recreating the service. Follow the [masked key prompt](../README.md#optional-ai-at-runtime). A restart retains the container environment. Recreating the app preserves the warehouse and usage volumes under the same Compose project.
+Compose forwards settings to the `app` backend service only. Start with `--env-file .env.example` for the disabled baseline, or explicitly set runtime shell values before recreating the service. Follow the [masked key prompt](docker.md#optional-ai-at-runtime). A restart retains the container environment. Recreating the app preserves the warehouse and usage volumes under the same Compose project.
 
 | Setting | Default |
 | --- | --- |
@@ -83,4 +83,4 @@ Compose forwards settings to the `app` backend service only. Start with `--env-f
 | `AI_MAX_TOOL_ROUNDS` / `AI_MAX_OUTPUT_TOKENS` | `5` / `1500` |
 | `AI_MAX_REQUESTS_PER_MINUTE` / `AI_MAX_QUESTION_LENGTH` | `5` / `2000` |
 
-Keep the key out of image build arguments, frontend configuration, and Compose output. Usage estimates and Anthropic billing are separate. [Owner-observed Docker evidence](../PROGRESS.md#phase-10--release-corrections-and-portfolio)
+Keep the key out of image build arguments, frontend configuration, and Compose output. Usage estimates and Anthropic billing are separate. [Verification record](verification.md#ai-assistant)
