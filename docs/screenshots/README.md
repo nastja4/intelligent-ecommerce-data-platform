@@ -1,8 +1,6 @@
 # Commerce Intelligence screenshot gallery
 
-These owner-captured screenshots show the local Docker dashboard with the complete synthetic DummyJSON dataset, a live assistant conversation, Swagger, and GitHub Actions. [Project overview](../../README.md) · [Verification record](../../PROGRESS.md)
-
-**Publication review pending.** All captures show a browser profile avatar. The CI capture also shows the GitHub account name and avatar, and the assistant captures show estimated budget or request usage. Review and remove those details from the public versions before publishing. The originals are retained here for review.
+These screenshots show the local Docker dashboard with the complete synthetic DummyJSON dataset, a live assistant conversation, Swagger, and GitHub Actions. [Project overview](../../README.md) · [Verification record](../verification.md)
 
 ## Dashboard
 
@@ -80,4 +78,4 @@ The schema catalog documents the structured API contracts.
 
 ![GitHub Actions workflow list with successful full-stack pull request and historical main-branch runs](ci-cd.png)
 
-The workflow list shows the successful full-stack PR run and the earlier backend run on main. [Publication status](../../PROGRESS.md)
+The workflow list shows the first full-stack PR run and the earlier backend run on main. [Verification record](../verification.md)

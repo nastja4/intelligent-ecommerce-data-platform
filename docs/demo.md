@@ -1,6 +1,6 @@
 # Claude Code analytics demo
 
-On 25 November 2026, the project owner verified Claude Code registration and actual tool calls over MCP stdio. The scenarios below summarize the observed outcomes. Prompts are examples for reproduction.
+Claude Code registration and actual tool calls over MCP stdio were verified on 25 November 2026. The scenarios below summarize the observed outcomes. Prompts are examples for reproduction.
 
 | Scenario | Example prompt | Verified outcome |
 | --- | --- | --- |
@@ -8,7 +8,7 @@ On 25 November 2026, the project owner verified Claude Code registration and act
 | Autonomous multi-tool analysis | Summarize the cart KPIs, compare products and customers, and flag low-stock items. | Claude selected and executed four analytical tools without requiring the user to name them. |
 | Unsupported historical sales | What was our completed sales revenue last month? | Claude identified that the synthetic cart snapshot cannot answer a historical completed-sales question. |
 
-The owner supplied scenario-level evidence. The multi-tool summary records the observed call count. The fixture's KPI reference values are `20.00` gross simulated value, 3 carts, `6.67` average, and 3 items. Both products and both customers with activity tie on gross value. The query service resolves ties by ascending ID.
+The fixture's KPI reference values are `20.00` gross simulated value, 3 carts, `6.67` average, and 3 items. Both products and both customers with activity tie on gross value. The query service resolves ties by ascending ID.
 
 ## Reproduce the demo
 
